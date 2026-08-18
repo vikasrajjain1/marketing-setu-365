@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Blog & Insights — Marketing Setu 365</title>
+  <meta name="description" content="Read actionable marketing strategies, SEO guides, Meta Ads playbooks, and digital business setup tips from the Marketing Setu 365 team.">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .filter-btn {
+      padding: 8px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--orange-primary);
+      color: #FFF;
+      border-color: var(--orange-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">MS</div>
+        Marketing<span>Setu</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="contact.html" class="btn btn-orange" style="padding: 10px 24px; font-size: 0.9rem;">Get Started</a>
+        <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="hero" style="padding: 140px 0 60px 0;">
+    <div class="container text-center" style="text-align: center; max-width: 800px; margin: 0 auto;">
+      <span class="section-tag">Marketing Insights</span>
+      <h1 class="hero-title">The Digital Growth <span class="gradient-text">Playbook</span></h1>
+      <p class="hero-description" style="margin: 0 auto;">
+        Actionable marketing strategies, paid ad blueprints, and SEO tactics written by Prince, Vikash, Manish, and our team.
+      </p>
+    </div>
+  </section>
+
+  <!-- Blog Categories & Grid -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      
+      <!-- Filter Buttons -->
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 50px;">
+        <button class="filter-btn active" data-category="all">All Articles</button>
+        <button class="filter-btn" data-category="ads">Paid Ads (Google & Meta)</button>
+        <button class="filter-btn" data-category="seo">SEO & Organic</button>
+        <button class="filter-btn" data-category="smm">Social Media</button>
+        <button class="filter-btn" data-category="setup">Business Setup</button>
+      </div>
+
+      <!-- Articles Grid -->
+      <div class="grid-3">
+
+        <!-- Article 1 -->
+        <article class="card blog-card" data-category="ads">
+          <div style="height: 180px; background: linear-gradient(135deg, #1E40AF, #FF6B00); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-rectangle-ad"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--orange-primary); font-weight: 600; text-transform: uppercase;">Paid Ads • 5 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">How We Consistently Hit 8-10X ROAS on Meta Ads in 2026</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            Discover the exact creative testing strategy and Advantage+ budget optimization structure used by Vikash to scale e-commerce revenue.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="card blog-card" data-category="seo">
+          <div style="height: 180px; background: linear-gradient(135deg, #0F172A, #3B82F6); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-magnifying-glass-chart"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--blue-light); font-weight: 600; text-transform: uppercase;">SEO • 7 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">The Ultimate SEO Checklist for Local Businesses</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            Step-by-step guide to ranking #1 on Google Maps and driving free, organic customer calls to your business every single day.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="card blog-card" data-category="setup">
+          <div style="height: 180px; background: linear-gradient(135deg, #162238, #F59E0B); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: #F59E0B; font-weight: 600; text-transform: uppercase;">Business Setup • 6 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">Building an Online Sales Engine from Scratch</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            How to transition an offline business into an automated online brand with funnels, CRM integration, and payment gateways.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="card blog-card" data-category="smm">
+          <div style="height: 180px; background: linear-gradient(135deg, #FF6B00, #3B82F6); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-share-nodes"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--orange-primary); font-weight: 600; text-transform: uppercase;">Social Media • 4 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">Instagram Reels Blueprint for Viral Organic Reach</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            Learn how Prince builds high-converting visual Reels that capture attention in the first 3 seconds and drive profile visits.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="card blog-card" data-category="ads">
+          <div style="height: 180px; background: linear-gradient(135deg, #1E2D4A, #34D399); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: #34D399; font-weight: 600; text-transform: uppercase;">Paid Ads • 8 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">Google Search Ads vs Performance Max: Which One Winner?</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            A breakdown of high-intent Google Search campaigns vs PMax AI bidding strategies for maximum conversion value.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <!-- Article 6 -->
+        <article class="card blog-card" data-category="setup">
+          <div style="height: 180px; background: linear-gradient(135deg, #090D16, #FF8533); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 3rem;">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--orange-primary); font-weight: 600; text-transform: uppercase;">Operations • 5 Min Read</span>
+          <h3 style="font-size: 1.3rem; margin: 10px 0;">Operational Efficiency: How Vikas Rajora Manages Multi-Campaign Execution</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            Insights into workflow automation, client onboarding, and project tracking that ensure zero campaign delays.
+          </p>
+          <a href="#" class="service-link">Read Full Guide <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Signup Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner" style="background: linear-gradient(135deg, #162238 0%, #0F172A 100%);">
+        <h2 style="font-size: 2.2rem; margin-bottom: 12px;">Get Weekly Growth Strategies Delivered</h2>
+        <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto 24px auto;">
+          Join 5,000+ marketers and founders receiving our weekly breakdown on Google Ads, SEO, and business scaling.
+        </p>
+        <form style="display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap;" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+          <input type="email" placeholder="Enter your business email" class="form-input" style="flex: 1; min-width: 250px;" required>
+          <button type="submit" class="btn btn-orange">Subscribe Free</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">MS</div>
+            Marketing<span>Setu</span>
+          </a>
+          <p>Marketing Setu 365 provides 360° performance marketing, SEO, SMM, and complete online business setup services designed for growth.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="services.html#seo">SEO Optimization</a></li>
+            <li><a href="services.html#smm">Social Media Marketing</a></li>
+            <li><a href="services.html#ads">Google & Meta Ads</a></li>
+            <li><a href="services.html#setup">Full Business Setup</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><i class="fas fa-envelope text-orange"></i> marketingsetu365@gmail.com</li>
+            <li><i class="fas fa-phone text-blue"></i> +91 9205770757</li>
+            <li><i class="fas fa-location-dot text-orange"></i> Yamuna Vihar, Delhi</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Marketing Setu 365. All rights reserved. Designed & Built for High Performance.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
