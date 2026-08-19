@@ -1,27 +1,43 @@
 /* ==========================================================================
-   DIGITAL MARKETING AGENCY - MAIN JAVASCRIPT
+   MARKETING SETU 365 - MAIN RESPONSIVE JAVASCRIPT
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Nav Toggle
+  // Mobile Navigation Drawer Toggle
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.nav-links');
+  const body = document.body;
 
   if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
       navLinks.classList.toggle('active');
+      body.classList.toggle('no-scroll');
+
       const icon = mobileToggle.querySelector('i');
       if (icon) {
         if (navLinks.classList.contains('active')) {
-          icon.className = 'fas fa-times';
+          icon.className = 'fas fa-xmark';
         } else {
           icon.className = 'fas fa-bars';
         }
       }
     });
+
+    // Close mobile menu when any nav link is clicked
+    const allNavLinks = navLinks.querySelectorAll('a');
+    allNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        body.classList.remove('no-scroll');
+        const icon = mobileToggle.querySelector('i');
+        if (icon) {
+          icon.className = 'fas fa-bars';
+        }
+      });
+    });
   }
 
-  // Active Link Highlight based on current path
+  // Active Page Link Highlight
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   const links = document.querySelectorAll('.nav-links a');
 
@@ -32,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Contact Form Submission Simulation
+  // Interactive Form Handler
   const contactForm = document.getElementById('agencyContactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -45,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.disabled = true;
 
       setTimeout(() => {
-        alert('Thank you! Your growth strategy request has been submitted successfully. Our team (Prince, Vikash, Manish & Vikas Rajora) will reach out to you within 24 hours!');
+        alert('Thank you! Your strategy request has been submitted successfully. Prince, Vikash, Manish & Vikas Rajora will contact you within 24 hours!');
         contactForm.reset();
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
@@ -53,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Blog Category Filter Simulation
+  // Blog Category Filter Handler
   const filterBtns = document.querySelectorAll('.filter-btn');
   const blogCards = document.querySelectorAll('.blog-card');
 
