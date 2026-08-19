@@ -170,8 +170,8 @@
         <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto 24px auto;">
           Join 5,000+ marketers and founders receiving our weekly breakdown on Google Ads, SEO, and business scaling.
         </p>
-        <form style="display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap;" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
-          <input type="email" placeholder="Enter your business email" class="form-input" style="flex: 1; min-width: 250px;" required>
+        <form id="newsletterForm" style="display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+          <input type="email" id="subscriberEmail" placeholder="Enter your business email" class="form-input" style="flex: 1; min-width: 250px;" required>
           <button type="submit" class="btn btn-orange">Subscribe Free</button>
         </form>
       </div>

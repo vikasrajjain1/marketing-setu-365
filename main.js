@@ -1,8 +1,10 @@
 /* ==========================================================================
-   MARKETING SETU 365 - MAIN RESPONSIVE JAVASCRIPT
+   MARKETING SETU 365 - UNIVERSAL WHATSAPP LEAD FORWARDER
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const WA_NUMBER = '919205770757';
+
   // Mobile Navigation Drawer Toggle
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.nav-links');
@@ -23,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close mobile menu when any nav link is clicked
     const allNavLinks = navLinks.querySelectorAll('a');
     allNavLinks.forEach(link => {
       link.addEventListener('click', () => {
@@ -48,24 +49,106 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Interactive Form Handler
+  // 1. Contact Page Full Inquiry Form Handler
   const contactForm = document.getElementById('agencyContactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       
+      const inputs = contactForm.querySelectorAll('.form-input, .form-select, .form-textarea');
+      const name = inputs[0] ? inputs[0].value.trim() : '';
+      const email = inputs[1] ? inputs[1].value.trim() : '';
+      const phone = inputs[2] ? inputs[2].value.trim() : '';
+      const service = inputs[3] ? inputs[3].options[inputs[3].selectedIndex].text : '';
+      const budget = inputs[4] ? inputs[4].options[inputs[4].selectedIndex].text : '';
+      const message = inputs[5] ? inputs[5].value.trim() : 'N/A';
+
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
 
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
       submitBtn.disabled = true;
 
+      const leadText = `*🔥 NEW WEBSITE STRATEGY LEAD!*%0A%0A` +
+                       `*👤 Name:* ${encodeURIComponent(name)}%0A` +
+                       `*✉️ Email:* ${encodeURIComponent(email)}%0A` +
+                       `*📞 Phone:* ${encodeURIComponent(phone)}%0A` +
+                       `*🎯 Service:* ${encodeURIComponent(service)}%0A` +
+                       `*💰 Budget:* ${encodeURIComponent(budget)}%0A` +
+                       `*📝 Details:* ${encodeURIComponent(message)}`;
+
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${leadText}`;
+
       setTimeout(() => {
-        alert('Thank you! Your strategy request has been submitted successfully. Prince, Vikash, Manish & Vikas Rajora will contact you within 24 hours!');
+        alert('Thank you! Redirecting to WhatsApp to send your inquiry directly to our team (+91 9205770757)!');
+        window.open(waUrl, '_blank');
         contactForm.reset();
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
-      }, 1200);
+      }, 800);
+    });
+  }
+
+  // 2. Quick Callback Forms (Index, Services, About CTA banners)
+  const quickLeadForms = document.querySelectorAll('.quick-lead-form');
+  quickLeadForms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const inputs = form.querySelectorAll('.form-input');
+      const name = inputs[0] ? inputs[0].value.trim() : '';
+      const phone = inputs[1] ? inputs[1].value.trim() : '';
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+
+      const leadText = `*📞 QUICK CALLBACK REQUEST!*%0A%0A` +
+                       `*👤 Name:* ${encodeURIComponent(name)}%0A` +
+                       `*📞 Phone/WhatsApp:* ${encodeURIComponent(phone)}%0A` +
+                       `*🌐 Page:* ${encodeURIComponent(window.location.pathname.split('/').pop() || 'index.html')}`;
+
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${leadText}`;
+
+      setTimeout(() => {
+        alert('Thank you! Opening WhatsApp to send your callback request to (+91 9205770757)!');
+        window.open(waUrl, '_blank');
+        form.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 800);
+    });
+  });
+
+  // 3. Blog Newsletter Subscribe Form Handler
+  const newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('subscriberEmail');
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+      submitBtn.disabled = true;
+
+      const leadText = `*📩 NEW BLOG NEWSLETTER SUBSCRIBER!*%0A%0A` +
+                       `*✉️ Subscriber Email:* ${encodeURIComponent(email)}`;
+
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${leadText}`;
+
+      setTimeout(() => {
+        alert('Thank you for subscribing! Opening WhatsApp to send your subscription request to (+91 9205770757)!');
+        window.open(waUrl, '_blank');
+        newsletterForm.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 800);
     });
   }
 

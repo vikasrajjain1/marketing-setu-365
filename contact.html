@@ -295,6 +295,44 @@
           }
         });
       });
+
+      var contactForm = document.getElementById('agencyContactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var inputs = contactForm.querySelectorAll('.form-input, .form-select, .form-textarea');
+          var name = inputs[0] ? inputs[0].value.trim() : '';
+          var email = inputs[1] ? inputs[1].value.trim() : '';
+          var phone = inputs[2] ? inputs[2].value.trim() : '';
+          var service = inputs[3] ? inputs[3].options[inputs[3].selectedIndex].text : '';
+          var budget = inputs[4] ? inputs[4].options[inputs[4].selectedIndex].text : '';
+          var message = inputs[5] ? inputs[5].value.trim() : 'N/A';
+
+          var submitBtn = contactForm.querySelector('button[type="submit"]');
+          var originalText = submitBtn.innerHTML;
+
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting Lead...';
+          submitBtn.disabled = true;
+
+          var leadText = '*🔥 NEW WEBSITE STRATEGY LEAD!*%0A%0A' +
+                         '*👤 Name:* ' + encodeURIComponent(name) + '%0A' +
+                         '*✉️ Email:* ' + encodeURIComponent(email) + '%0A' +
+                         '*📞 Phone:* ' + encodeURIComponent(phone) + '%0A' +
+                         '*🎯 Service:* ' + encodeURIComponent(service) + '%0A' +
+                         '*💰 Budget:* ' + encodeURIComponent(budget) + '%0A' +
+                         '*📝 Details:* ' + encodeURIComponent(message);
+
+          var waUrl = 'https://wa.me/919205770757?text=' + leadText;
+
+          setTimeout(function() {
+            alert('Thank you! Your lead details have been submitted. Opening WhatsApp to send your inquiry directly to our team (+91 9205770757)!');
+            window.open(waUrl, '_blank');
+            contactForm.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }, 1000);
+        });
+      }
     });
   </script>
 
